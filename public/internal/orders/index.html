@@ -6,9 +6,6 @@
   <meta name="theme-color" content="#081e32">
   <meta name="description" content="Internal Vantage order administration.">
   <title>Order dashboard | Vantage by SPORA EV</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -23,7 +20,7 @@
   <main id="main">
 
     <section class="section container"><h1>Order dashboard</h1>
-      <form id="admin-login" class="panel"><label>Admin access token<input type="password" name="token" required autocomplete="off"></label><button class="button" type="submit">Load requests</button></form>
+      <form id="admin-login" class="panel" method="post" action="/api/admin/orders"><label>Admin access token<input type="password" name="token" required autocomplete="off"></label><button class="button" type="submit">Load requests</button></form>
       <p role="status" id="admin-message"></p><div id="admin-orders"></div>
     </section>
 

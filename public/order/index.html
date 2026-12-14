@@ -6,9 +6,6 @@
   <meta name="theme-color" content="#081e32">
   <meta name="description" content="Request a make-to-order Vantage kit and track your order status.">
   <title>Request a kit | Vantage by SPORA EV</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -29,7 +26,7 @@
     <section class="section container order-grid">
       <div class="panel">
         <p class="muted" id="step-count"></p>
-        <form id="order-form">
+        <form id="order-form" method="post" action="/api/orders">
           <fieldset data-step="0"><legend>Kit configuration</legend><div class="fields">
             <label>Quantity<input type="number" name="quantity" min="1" max="500" value="1" required></label>
             <label>Order type<select name="orderType"><option>Personal rider</option><option>Fleet or business</option><option>OEM or pilot partner</option></select></label>
@@ -65,7 +62,7 @@
     </section>
     <section id="order-status" class="section soft"><div class="container faq">
       <h2>Track your request.</h2>
-      <form id="track-form" class="panel"><div class="fields"><label>Request reference<input name="reference" required maxlength="32" placeholder="VTG-…"></label><label>Email used to request the kit<input name="email" type="email" required maxlength="254"></label></div><button class="button" type="submit">Check status</button><p id="track-message" role="status" class="form-message"></p></form>
+      <form id="track-form" class="panel" method="post" action="/api/orders/track"><div class="fields"><label>Request reference<input name="reference" required maxlength="32" placeholder="VTG-…"></label><label>Email used to request the kit<input name="email" type="email" required maxlength="254"></label></div><button class="button" type="submit">Check status</button><p id="track-message" role="status" class="form-message"></p></form>
     </div></section>
 
   </main>
