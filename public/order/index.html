@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081e32">
+  <meta name="description" content="Request a make-to-order Vantage kit and track your order status.">
+  <title>Request a kit | Vantage by SPORA EV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="wordmark" href="/" aria-label="Vantage home"><img src="/assets/logo.webp" width="250" height="46" alt="Vantage Proximity Sensor"></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+      <nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/demo/">Try Demo</a><a href="/about/">About</a><a class="button small" href="/order/" aria-current="page">Request a kit</a></nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="page-intro"><div class="container">
+      <p class="eyebrow dark">MAKE-TO-ORDER</p><h1>Request a Vantage kit.</h1>
+      <p>Tell us about your motorcycle and how many kits you need. The team confirms compatibility and pricing before production.</p>
+    </div></section>
+    <section class="section container order-grid">
+      <div class="panel">
+        <p class="muted" id="step-count"></p>
+        <form id="order-form">
+          <fieldset data-step="0"><legend>Kit configuration</legend><div class="fields">
+            <label>Quantity<input type="number" name="quantity" min="1" max="500" value="1" required></label>
+            <label>Order type<select name="orderType"><option>Personal rider</option><option>Fleet or business</option><option>OEM or pilot partner</option></select></label>
+            <label>Motorcycle brand<input name="brand" maxlength="80" required></label>
+            <label>Motorcycle model<input name="model" maxlength="80" required></label>
+            <label>Vehicle type<select name="vehicleType"><option>Electric motorcycle</option><option>Conventional motorcycle</option><option>Other</option></select></label>
+            <label>Model year (optional)<input name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label>
+          </div></fieldset>
+          <fieldset data-step="1" hidden disabled><legend>Contact details</legend><div class="fields">
+            <label>Full name<input name="fullName" autocomplete="name" required maxlength="120"></label>
+            <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+            <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" placeholder="+6281234567890" required maxlength="24"></label>
+            <label>Organization (optional for personal orders)<input name="organization" autocomplete="organization" maxlength="120"></label>
+          </div></fieldset>
+          <fieldset data-step="2" hidden disabled><legend>Delivery and installation</legend><div class="fields">
+            <label>Installation preference<select name="installation"><option>Discuss with the team</option><option>Request installation</option><option>Kit only</option></select></label>
+            <label>Fulfillment<select name="delivery"><option>Confirm delivery later</option><option>Deliver to address</option></select></label>
+          </div><div id="address-fields" class="fields" hidden>
+            <label>Province<input name="province" autocomplete="address-level1" maxlength="80"></label>
+            <label>City or regency<input name="city" autocomplete="address-level2" maxlength="80"></label>
+            <label>District (optional)<input name="district" autocomplete="address-level3" maxlength="80"></label>
+            <label>Postal code<input name="postalCode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"></label>
+            <label class="wide">Street address<textarea name="address" autocomplete="street-address" maxlength="400"></textarea></label>
+          </div><label>Notes (optional)<textarea name="notes" maxlength="1000"></textarea></label></fieldset>
+          <fieldset data-step="3" hidden disabled><legend>Review your request</legend><dl class="specs" id="order-review"></dl>
+            <label class="checkbox"><input type="checkbox" name="consent" required> I agree that the Vantage team may use these details to review compatibility and contact me about my request.</label>
+          </fieldset>
+          <div class="actions"><button type="button" id="back" hidden>Back</button><button class="button" id="next" type="submit">Continue</button></div>
+          <p id="order-message" role="status" class="form-message"></p>
+        </form>
+      </div>
+      <aside class="product-card order-kit"><img src="/assets/control-box.webp" alt="Black ABS Vantage control box" loading="lazy"><h2>Final Beta kit</h2><p>Three ultrasonic sensors, two yellow dashboard signs, 5 V piezo buzzer, and a wiring harness.</p><strong>Pricing confirmed after fitment review.</strong></aside>
+    </section>
+    <section id="order-status" class="section soft"><div class="container faq">
+      <h2>Track your request.</h2>
+      <form id="track-form" class="panel"><div class="fields"><label>Request reference<input name="reference" required maxlength="32" placeholder="VTG-…"></label><label>Email used to request the kit<input name="email" type="email" required maxlength="254"></label></div><button class="button" type="submit">Check status</button><p id="track-message" role="status" class="form-message"></p></form>
+    </div></section>
+
+  </main>
+  <footer>
+    <div class="container footer">
+      <div><strong>Vantage by SPORA EV</strong><p>Industrial Engineering · Universitas Indonesia</p></div>
+      <nav aria-label="Footer"><a href="/about/#faq">FAQ</a><a href="/demo/">Try Demo</a><a href="/order/#order-status">Track a request</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="/assets/order.js"></script>
+</body>
+</html>

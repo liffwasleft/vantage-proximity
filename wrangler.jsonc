@@ -1,0 +1,12 @@
+{
+  "name": "vantage-proximity",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  }
+  // For live orders, add a d1_databases entry as shown in README.md.
+}

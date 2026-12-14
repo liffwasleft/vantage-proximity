@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081e32">
+  <meta name="description" content="Explore the Vantage Final Beta prototype, hardware, specifications, and common questions.">
+  <title>Hardware and specifications | Vantage by SPORA EV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="wordmark" href="/" aria-label="Vantage home"><img src="/assets/logo.webp" width="250" height="46" alt="Vantage Proximity Sensor"></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+      <nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/demo/">Try Demo</a><a href="/about/" aria-current="page">About</a><a class="button small" href="/order/">Request a kit</a></nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="page-intro"><div class="container">
+      <p class="eyebrow dark">ABOUT VANTAGE</p>
+      <h1>Built for Indonesian<br>city streets.</h1>
+      <p>Six Industrial Engineering students at Universitas Indonesia developed Vantage as a retrofit kit, with the MIMO EV as the Final Beta validation platform.</p>
+    </div></section>
+    <section class="section container" id="specifications">
+      <div class="split">
+        <div><p class="eyebrow dark">FINAL BETA PROTOTYPE</p><h2>Inside the kit</h2>
+          <p>Three side and rear sensors feed an ESP32 control unit. When a vehicle enters the monitored zone, two yellow dashboard signs and a 5 V piezo buzzer communicate the urgency.</p>
+          <dl class="specs"><div><dt>Detection</dt><dd>Left, right and rear · 20–100 cm</dd></div><div><dt>Dashboard</dt><dd>Two yellow LED signs · 2, 3 or 5 Hz</dd></div><div><dt>Controller enclosure</dt><dd>Black ABS · 109 × 151 × 104 mm</dd></div><div><dt>Wiring harness</dt><dd>20 m · AWG 22</dd></div><div><dt>Pedestrian cue</dt><dd>5–20 km/h with proximity warnings taking priority</dd></div></dl>
+        </div>
+        <figure class="product-card"><img src="/assets/exploded.webp" width="365" height="563" alt="Exploded view of Vantage control box and electronics" loading="lazy"><figcaption>Vantage Final Beta exploded view</figcaption></figure>
+      </div>
+      <h3>Dashboard warning tiers</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Tier</th><th scope="col">Distance</th><th scope="col">Brightness</th><th scope="col">Blink rate</th></tr></thead>
+      <tbody><tr><th scope="row">1 · Caution</th><td>&gt;60–100 cm</td><td>30%</td><td>2 Hz</td></tr><tr><th scope="row">2 · Warning</th><td>&gt;30–60 cm</td><td>60%</td><td>3 Hz</td></tr><tr><th scope="row">3 · Urgent</th><td>20–30 cm</td><td>90%</td><td>5 Hz</td></tr></tbody></table></div>
+    </section>
+    <section class="section soft" id="faq"><div class="container faq"><h2>Questions about Vantage</h2>
+      <details><summary>Why are there three sensors?</summary><p>The sensors cover the left, right and rear zones that are harder for riders to see during a maneuver.</p></details>
+      <details><summary>How does the pedestrian alert work?</summary><p>The buzzer plays a low-speed cue between 5 and 20 km/h. A proximity warning takes priority when it is active.</p></details>
+      <details><summary>Will the kit fit my motorcycle?</summary><p>The team checks the motorcycle model, mounting space and dashboard layout during fitment review.</p></details>
+      <details><summary>Can I use Vantage in the rain?</summary><p>Ask the team about the current prototype validation and installation requirements for your bike.</p></details>
+      <details><summary>When do I pay for my kit?</summary><p>The team confirms fitment and final pricing before production. Submitting a request carries no charge.</p></details>
+    </div></section>
+
+  </main>
+  <footer>
+    <div class="container footer">
+      <div><strong>Vantage by SPORA EV</strong><p>Industrial Engineering · Universitas Indonesia</p></div>
+      <nav aria-label="Footer"><a href="/about/#faq">FAQ</a><a href="/demo/">Try Demo</a><a href="/order/#order-status">Track a request</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="/assets/site.js"></script>
+</body>
+</html>

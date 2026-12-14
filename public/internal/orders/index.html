@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081e32">
+  <meta name="description" content="Internal Vantage order administration.">
+  <title>Order dashboard | Vantage by SPORA EV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="wordmark" href="/" aria-label="Vantage home"><img src="/assets/logo.webp" width="250" height="46" alt="Vantage Proximity Sensor"></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+      <nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/demo/">Try Demo</a><a href="/about/">About</a><a class="button small" href="/order/">Request a kit</a></nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="section container"><h1>Order dashboard</h1>
+      <form id="admin-login" class="panel"><label>Admin access token<input type="password" name="token" required autocomplete="off"></label><button class="button" type="submit">Load requests</button></form>
+      <p role="status" id="admin-message"></p><div id="admin-orders"></div>
+    </section>
+
+  </main>
+  <footer>
+    <div class="container footer">
+      <div><strong>Vantage by SPORA EV</strong><p>Industrial Engineering · Universitas Indonesia</p></div>
+      <nav aria-label="Footer"><a href="/about/#faq">FAQ</a><a href="/demo/">Try Demo</a><a href="/order/#order-status">Track a request</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="/assets/admin.js"></script>
+</body>
+</html>

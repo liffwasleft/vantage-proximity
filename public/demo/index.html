@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081e32">
+  <meta name="description" content="Simulate Vantage blind-spot warnings and low-speed pedestrian alerts.">
+  <title>Interactive demo | Vantage by SPORA EV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="wordmark" href="/" aria-label="Vantage home"><img src="/assets/logo.webp" width="250" height="46" alt="Vantage Proximity Sensor"></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+      <nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/demo/" aria-current="page">Try Demo</a><a href="/about/">About</a><a class="button small" href="/order/">Request a kit</a></nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="page-intro"><div class="container">
+      <p class="eyebrow dark">FINAL BETA SIMULATOR</p><h1>Try a virtual ride.</h1>
+      <p>Adjust the road scenario and watch the MIMO EV dashboard signs respond.</p>
+    </div></section>
+    <section class="section container demo">
+      <div class="preset-bar"><button type="button" data-preset="clear">Clear cruising</button><button type="button" data-preset="left">Left-side approach</button><button type="button" data-preset="overtaking">Right-side overtaking</button><button type="button" data-preset="rear">Close rear traffic</button><button type="button" data-preset="turn">Turning conflict</button><button type="button" data-preset="pedestrian">Low-speed pedestrian cue</button></div>
+      <div class="demo-grid">
+        <div class="simulator">
+          <div class="sim-head"><div class="segmented" aria-label="Simulation view"><button type="button" data-view="road" aria-pressed="true">Road view</button><button type="button" data-view="rider" aria-pressed="false">Rider view</button></div><button type="button" id="sound" aria-pressed="false">Sound off</button></div>
+          <div id="road" class="road day">
+            <div class="lane-marks"></div>
+            <img class="sim-bike" src="/assets/scooter.webp" alt="Rider scooter">
+            <img id="traffic" src="/assets/car.webp" alt="Nearby vehicle">
+            <span id="distance-tag" class="distance-tag"></span>
+          </div>
+          <div id="rider" class="rider-view" hidden><img src="/assets/dashboard.webp" alt="MIMO EV dashboard"></div>
+          <div class="dashboard"><span data-led="left">◀ Left sign</span><strong id="tier">Clear</strong><span data-led="right">Right sign ▶</span></div>
+          <div class="telemetry"><span id="zone"></span><span id="buzzer"></span><span id="conflict"></span><span id="pedestrian-state"></span></div>
+        </div>
+        <form id="sim-controls" class="panel">
+          <h2>Riding controls</h2>
+          <label>Alert mode<select name="mode"><option value="combined">Combined</option><option value="blind">Blind spot only</option><option value="pedestrian">Pedestrian only</option></select></label>
+          <label>Speed <output for="sim-speed"></output><input type="range" id="sim-speed" name="speed" min="0" max="60" value="24"></label>
+          <label>Distance <output for="sim-distance"></output><input type="range" id="sim-distance" name="distance" min="20" max="200" value="120"></label>
+          <label>Steering <output for="sim-steering"></output><input type="range" id="sim-steering" name="steering" min="-30" max="30" value="0"></label>
+          <div class="fields"><label>Approaching side<select name="direction"><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option><option value="rear_left">Rear left</option><option value="rear_right">Rear right</option></select></label>
+          <label>Vehicle<select name="vehicle"><option value="car">Car</option><option value="motorcycle">Motorcycle</option><option value="truck">Bus / truck</option></select></label>
+          <label>Relative motion<select name="motion"><option value="stationary">Stationary</option><option value="approaching">Approaching</option><option value="movingAway">Moving away</option><option value="overtaking">Overtaking</option></select></label>
+          <label>Weather and light<select name="weather"><option value="day">Day</option><option value="night">Night</option><option value="rain">Rain</option></select></label></div>
+          <div class="actions"><button type="button" id="pause" aria-pressed="false">Pause motion</button><button type="reset">Reset</button></div>
+        </form>
+      </div>
+      <section class="panel log"><div><h2>Event log</h2><button type="button" id="clear-log">Clear log</button></div><ol id="events"></ol></section>
+      <p class="muted">This simulator illustrates prototype behavior for the MIMO EV. The weather setting changes the scene visuals.</p>
+    </section>
+
+  </main>
+  <footer>
+    <div class="container footer">
+      <div><strong>Vantage by SPORA EV</strong><p>Industrial Engineering · Universitas Indonesia</p></div>
+      <nav aria-label="Footer"><a href="/about/#faq">FAQ</a><a href="/demo/">Try Demo</a><a href="/order/#order-status">Track a request</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="/assets/demo.js"></script>
+</body>
+</html>
