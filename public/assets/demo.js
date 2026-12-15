@@ -61,7 +61,7 @@ function render() {
   form.querySelector('[for="sim-steering"]').value = state.steering + '°';
   document.querySelector('#distance-tag').textContent = state.distance + ' cm';
   road.className = 'road ' + fields.weather.value;
-  traffic.src = fields.vehicle.value === 'motorcycle' ? '/assets/scooter.webp' : '/assets/car.webp';
+  traffic.src = fields.vehicle.value === 'motorcycle' ? '/assets/scooter.webp' : fields.vehicle.value === 'truck' ? '/assets/truck.webp' : '/assets/car.webp';
   traffic.alt = fields.vehicle.selectedOptions[0].textContent;
   traffic.style.scale = fields.vehicle.value === 'truck' ? '1.2' : '1';
   const [x, y] = positions[state.direction];

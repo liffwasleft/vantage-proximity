@@ -47,20 +47,21 @@
       <div class="tour">
         <div class="tour-visual">
           <div class="segmented tour-tabs" aria-label="Hardware view">
-            <button type="button" data-hardware="mimo" aria-pressed="true">MIMO EV</button>
-            <button type="button" data-hardware="box" aria-pressed="false">Control box</button>
-            <button type="button" data-hardware="dash" aria-pressed="false">Dashboard</button>
+            <button type="button" data-hardware="box" aria-pressed="true">Control box</button>
+            <button type="button" data-hardware="right" aria-pressed="false">Right sensor</button>
+            <button type="button" data-hardware="left" aria-pressed="false">Left sensor</button>
+            <button type="button" data-hardware="rear" aria-pressed="false">Rear sensor</button>
           </div>
-          <img id="tour-image" src="/assets/mimo.webp" width="1150" height="872" alt="MIMO EV side layout" loading="lazy">
+          <img id="tour-image" src="/assets/control-box.webp" alt="Final Beta ABS control box" loading="lazy">
         </div>
         <div id="tour-detail" aria-live="polite">
-          <h3>Three zones around the bike</h3>
-          <p>Left, right, and rear sensors monitor traffic from 20 to 100 cm. Both dashboard indicators respond to a rear alert.</p>
+          <h3>Control box</h3>
+          <p>Behind the front panel, the ABS box connects all three sensors to the ESP32.</p>
         </div>
       </div>
     </section>
     <section class="container"><div class="cta">
-      <div><h2>Try it on a virtual ride.</h2><p>See how the signals change as traffic gets closer.</p></div>
+      <img class="vee-ride" src="/assets/vee-ride.webp" alt="" loading="lazy"><div><h2>Try it on a virtual ride.</h2><p>See how the signals change as traffic gets closer.</p></div>
       <a href="/demo/" class="button aqua">Open the demo <span aria-hidden="true">↗</span></a>
     </div></section>
 

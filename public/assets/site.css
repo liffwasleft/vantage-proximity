@@ -9,9 +9,9 @@
   --ink: #0d253a;
   --muted: #486171;
   --navy: #081e32;
-  --blue: #00488f;
-  --aqua: #79e8ef;
-  --soft: #edf8fb;
+  --blue: #00438A;
+  --aqua: #CFF5FC;
+  --soft: #F2FAFD;
   --line: #cbdde4;
   font-family: "Hanken Grotesk", system-ui, sans-serif;
   color: var(--ink);
@@ -171,4 +171,23 @@ details p { margin-top: .65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+/* Keep the existing cards and let their contents wrap at narrow widths. */
+.tour-tabs { gap: .5rem; margin: clamp(.9rem, 3vw, 1.6rem); }
+.tour-tabs button { padding: .65rem 1rem; line-height: 1.25; }
+#tour-image { padding: 1rem 1.5rem 1.75rem; }
+#tour-image[src*="sensor-"] { padding-block: 2.75rem; }
+#tour-detail { padding: clamp(1.4rem, 3vw, 2.6rem); }
+.cta { justify-content: flex-start; gap: clamp(1rem, 2.4vw, 2rem); }
+.cta .button { margin-inline-start: auto; }
+.cta .vee-ride { width: clamp(4rem, 8vw, 6rem); height: auto; flex-shrink: 0; }
+.hero-figure img, .wordmark img { object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .cta:hover .vee-ride, .cta:focus-within .vee-ride { animation: vee-roll .9s ease-in-out; }
+  @keyframes vee-roll { 40% { transform: translateX(.55rem) rotate(-3deg); } }
+}
+@media (max-width: 600px) {
+  .cta .button { margin-inline-start: 0; }
+  .cta > div { flex: 1 1 12rem; }
 }

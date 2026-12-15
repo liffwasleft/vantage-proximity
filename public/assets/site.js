@@ -15,12 +15,10 @@ menu.addEventListener('click', () => {
 syncMenu();
 
 const hardware = {
-  mimo: ['mimo', 'MIMO EV side layout', 'Three zones around the bike',
-    'Left, right, and rear sensors monitor traffic from 20 to 100 cm. Both dashboard indicators respond to a rear alert.'],
-  box: ['control-box', 'Black ABS control box', 'Concealed control box',
-    'The black ABS enclosure houses the ESP32 and wiring. Its sliding covers provide access to the electronics.'],
-  dash: ['dashboard', 'Two yellow MIMO EV dashboard indicators', 'Two yellow dashboard signs',
-    'The indicators show the direction of nearby traffic. As it gets closer, the signs flash faster and with greater brightness.'],
+  box: ['control-box', 'Final Beta ABS control box', 'Control box', 'Behind the front panel, the ABS box connects all three sensors to the ESP32.'],
+  right: ['sensor-right', 'Round right ultrasonic sensor', 'Right sensor', 'Mounted on the right side panel, this sensor picks up vehicles approaching the rider from the right.'],
+  left: ['sensor-left', 'Round left ultrasonic sensor', 'Left sensor', 'On the left side panel, this sensor measures the gap to traffic alongside the bike.'],
+  rear: ['sensor-rear', 'Round rear ultrasonic sensor', 'Rear sensor', 'Facing back from the tail, this sensor monitors traffic directly behind the rider.'],
 };
 const tourButtons = [...document.querySelectorAll('[data-hardware]')];
 for (const button of tourButtons) {
